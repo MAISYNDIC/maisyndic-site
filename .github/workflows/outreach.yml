@@ -16,3 +16,8 @@ jobs:
         env:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
         run: python3 send.py
+      - name: Lire les réponses (lecture seule)
+        if: always()
+        env:
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+        run: python3 check.py
