@@ -35,7 +35,11 @@ for f in folders:
                 try: body = part.get_payload(decode=True).decode(part.get_content_charset() or "utf-8", "replace")
                 except Exception: pass
                 break
-        body = " ".join(body.split())[:400]
+        body = " ".join(body.split())
+        if "anthropic" not in (m["From"] or "").lower():
+            body = body[:400]
+        else:
+            body = body[:6000]
         print(f"--- [{f}] {h(m['Date'])} | DE : {h(m['From'])} | OBJET : {h(m['Subject'])}")
         print("    ", body)
 imap.logout()
