@@ -37,7 +37,7 @@ for f in folders:
                 break
         body = " ".join(body.split())
         if "anthropic" not in (m["From"] or "").lower():
-            body = body[:400]
+            body = body[:1500]
         else:
             body = body[:6000]
         print(f"--- [{f}] {h(m['Date'])} | DE : {h(m['From'])} | OBJET : {h(m['Subject'])}")
