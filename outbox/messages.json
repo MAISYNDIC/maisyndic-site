@@ -1,9 +1,1 @@
-[
-  {
-    "to": "privacy@anthropic.com",
-    "cc": "dpo@anthropic.com",
-    "subject": "Re: Information for our transfer impact assessment — DPA Section I.4 and GDPR Article 28(3)(h)",
-    "attachments": [],
-    "body": "Dear Privacy team, dear Data Protection Officer,\n\nThank you for the quick reply we received today from your support assistant (\"Fin AI Agent\"). It confirms that the DPA incorporates the Standard Contractual Clauses (Modules Two and Three, Schedule 3), refers us to your sub-processor list, and states that Anthropic is not certified under the EU-U.S. Data Privacy Framework.\n\nHowever, the assistant indicated that it does not have the information needed for most of our request. Could you please forward our letter of 4 December 2026 to the Privacy team and to the Data Protection Officer, for a reply from a member of your staff on the remaining points:\n\n- point 2: your transfer impact assessment or the information needed for ours (applicable US laws, Executive Order 14086, procedure for requests from public authorities);\n- point 3: the countries where each sub-processor and Anthropic entity processes our data, given that processing may take place in the US, Europe, Asia and Australia;\n- point 4: your transparency report or aggregate information on requests from public authorities;\n- point 6: what the \"US\" data residency setting covers for our organization, including fallback models;\n- point 7: GDPR compliance in the training of your models.\n\nAs a reminder, DPA Section I.4 provides that Anthropic will provide this information upon our request. We would appreciate a reply within 30 days of our letter, by email to contact@maisyndic.lu.\n\nKind regards,\n\nAlexandre Russo\nManaging director\nBUSINESS EVOLUTION SARL (mäisyndic)\ncontact@maisyndic.lu\n"
-  }
-]
+[]
