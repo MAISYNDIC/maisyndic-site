@@ -26,7 +26,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=20261123b">
+<link rel="stylesheet" href="../assets/style.css?v=20261205a">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://maisyndic.lu/pt/"},{"@type":"ListItem","position":2,"name":"Contacto","item":"https://maisyndic.lu/pt/contact.html"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Pedir orçamento","url":"https://maisyndic.lu/pt/contact.html","inLanguage":"pt","about":{"@id":"https://maisyndic.lu/#organisation"}}</script>
 </head>
@@ -51,7 +51,9 @@
 <section class="band" id="devis"><div class="wrap contact-grid">
 <form class="quote-form" data-quote-form novalidate data-endpoint="/contact.php" data-subject="Nouvelle demande de devis mäisyndic (PT)" data-sending="A enviar…" data-ok-title="Obrigado, o seu pedido foi enviado." data-ok-text="Acabámos de lhe enviar um e-mail de confirmação (verifique também a pasta de spam). Voltamos a contactá-lo em 48 horas úteis." data-fallback-title="O seu pedido está pronto." data-fallback-text="Copie este resumo e envie-o para contact@maisyndic.lu. Respondemos em 48 horas úteis." data-fail="O envio não foi concluído. Copie o resumo e envie-o para contact@maisyndic.lu.">
 <div class="field field-full"><label for="q-objet">O seu pedido</label><select id="q-objet" name="objet"><option value="devis">Orçamento de syndic</option><option value="vente">Vender um apartamento</option><option value="location">Arrendar um apartamento</option></select></div>
-<div class="field" data-quote-only><label for="q-lots">Número de frações *</label><input id="q-lots" name="lots" type="number" min="2" max="500" inputmode="numeric" required></div>
+<div class="field" data-quote-only><label for="q-lots">Número de habitações *</label><input id="q-lots" name="lots" type="number" min="2" max="500" inputmode="numeric" required></div>
+<div class="field" data-quote-only><label for="q-parkings">Garagens e estacionamentos (número)</label><input id="q-parkings" name="parkings" type="number" min="0" max="2000" inputmode="numeric"></div>
+<div class="field field-full" data-quote-only><label for="q-annexes">Caves, garagens ou estacionamentos de alguém sem habitação no prédio</label><input id="q-annexes" name="annexes" type="number" min="0" max="2000" inputmode="numeric" aria-describedby="q-annexes-aide"><span class="note" id="q-annexes-aide">5&nbsp;€ sem IVA por mês cada. Gratuitos se o proprietário também tiver uma habitação no prédio. Deixe em branco se não souber.</span></div>
 <div class="field"><label for="q-commune">Município do prédio *</label><input id="q-commune" name="commune" type="text" autocomplete="address-level2" required></div>
 <div class="field field-full" data-quote-only><label for="q-residence">Nome ou morada do prédio</label><input id="q-residence" name="residence" type="text" maxlength="120" placeholder="Ex.: Résidence Les Tilleuls, 12 rue des Prés"></div>
 <div class="field" data-quote-only><label for="q-plan">Plano pretendido</label><select id="q-plan" name="plan"><option value="benevole">Voluntário+</option><option value="essentiel">Essencial</option><option value="serenite">Serenidade</option><option value="inconnu" selected>Ainda não sei</option></select></div>
@@ -92,6 +94,7 @@
 <p>O syndic de condomínio claro e justo, no Luxemburgo.</p>
 <p class="slogan" lang="lb">kloer a fair.</p>
 <p>Autorizações de estabelecimento n.º 10124351/2 e 10124351/3</p>
+<div class="footer-social"><span class="footer-title">Siga-nos</span><a href="https://www.facebook.com/61587332966388" target="_blank" rel="noopener" aria-label="mäisyndic no Facebook" title="mäisyndic no Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg><span>Facebook</span></a><a href="https://www.linkedin.com/company/111630239/" target="_blank" rel="noopener" aria-label="mäisyndic no LinkedIn" title="mäisyndic no LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5.3 8.6h3V19h-3V8.6zM6.8 4a1.7 1.7 0 1 1 0 3.5 1.7 1.7 0 0 1 0-3.5zM10.2 8.6h2.9v1.4c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7V19h-3v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V19h-3V8.6z"/></svg><span>LinkedIn</span></a></div>
 </div>
 <div>
 <h2 class="footer-title">O site</h2>
@@ -110,7 +113,6 @@
 <li>51 rue de Strasbourg, L-2561 Luxembourg</li>
 <li>De segunda a sexta, 9h–12h e 14h–18h</li>
 <li><a class="google-link" href="https://maps.google.com/?cid=1037492596921434007" target="_blank" rel="noopener">O nosso perfil Google</a></li>
-<li><a href="https://www.facebook.com/61587332966388" target="_blank" rel="noopener">A nossa página no Facebook</a></li>
 </ul>
 </div>
 <div>
@@ -126,6 +128,6 @@
 <span><a href="../fr/contact.html" hreflang="fr" lang="fr">Français</a> · <a href="../de/contact.html" hreflang="de" lang="de">Deutsch</a> · <a href="../en/contact.html" hreflang="en" lang="en">English</a> · <a href="../pt/contact.html" hreflang="pt" lang="pt">Português</a></span>
 </div>
 </footer>
-<script src="../assets/site.js?v=20261123a" defer></script>
+<script src="../assets/site.js?v=20261205a" defer></script>
 </body>
 </html>
