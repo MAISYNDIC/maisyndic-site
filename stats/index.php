@@ -302,7 +302,7 @@ button { font: inherit; background: var(--accent); color: #fff; border: 0; borde
 <section class="card"><h2>Actions</h2><?= bars(array_filter([
     'Demandes de devis' => $s['events']['lead'], 'Calculateur utilisé' => $s['events']['calc'],
     'Clic sur le téléphone' => $s['events']['tel'], 'Clic sur l\'e-mail' => $s['events']['mail'],
-    'Vers la fiche Google' => $s['events']['google'], 'Vers Facebook' => $s['events']['facebook'],
+    'Vers la fiche Google' => $s['events']['google'], 'Vers Facebook' => $s['events']['facebook'], 'Vers LinkedIn' => $s['events']['linkedin'] ?? 0,
     'Vers WhatsApp' => $s['events']['whatsapp']]), fn($k) => $k) ?></section>
 <section class="card"><h2>Demandes de devis par page</h2><?= bars($s['leads'], fn($k) => $k === '' ? 'page inconnue' : stats_page_label($k)) ?></section>
 </div>

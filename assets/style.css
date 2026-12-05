@@ -763,3 +763,9 @@ h3 { letter-spacing: -0.015em; }
 .faq-guide h3 { font-size: 1.0625rem; margin: 1.25rem 0 0.35rem; }
 .faq-guide h3:first-of-type { margin-top: 0.75rem; }
 .faq-guide p { margin: 0; }
+
+/* Pied de page : « Suivez-nous » (Facebook, LinkedIn) */
+.footer-social { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; }
+.footer-social .footer-title { flex-basis: 100%; margin: 0; }
+.footer-social a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid currentColor; border-radius: 999px; color: inherit; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+.footer-social a:hover, .footer-social a:focus-visible { background: rgba(255, 255, 255, 0.12); }
