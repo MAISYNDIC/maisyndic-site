@@ -220,6 +220,18 @@ function money(float $v, int $dec, string $lang): string
 
 require_once __DIR__ . '/lib/mailer.php';
 
+/** Ligne du contrat : nombre de caves ou parkings de non-résidents et supplément mensuel (en plus du forfait). */
+function caves_texte(int $n, string $lang): string
+{
+    $m = money($n * ANNEXE_PRIX, 2, $lang);
+    return match ($lang) {
+        'en' => $n . ', i.e. ' . $m . ' excl. VAT per month on top of the fixed fees (Appendix 1)',
+        'de' => $n . ', d. h. ' . $m . ' netto pro Monat zusätzlich zum Pauschalhonorar (Anlage 1)',
+        'pt' => $n . ', ou seja, ' . $m . ' sem IVA por mês, além dos honorários fixos (Anexo 1)',
+        default => $n . ', soit ' . $m . ' HT par mois en plus des honoraires forfaitaires (Annexe 1)',
+    };
+}
+
 $GLOBALS['via'] = [];
 
 /**
@@ -275,7 +287,7 @@ function build_quote_documents(string $plan, int $lots, string $lang, string $na
         $vals = [
             'residence' => $res, 'commune' => $commune, 'date_ag' => $blank, 'representant' => $blank,
             'debut' => $blank, 'fin' => $blank, 'logements' => (string) $lots,
-            'caves' => $annexes > 0 ? (string) $annexes : $blank,
+            'caves' => $annexes > 0 ? caves_texte($annexes, 'fr') : $blank,
             'mois' => money($monthly, 2, 'fr'), 'an' => money($monthly * 12, 2, 'fr'), 'ref' => $ref,
             'date' => $date, 'ref_line' => 'Devis n° ' . $ref . ' du ' . $date,
             'formule_choix' => $pname,
@@ -297,6 +309,9 @@ function build_quote_documents(string $plan, int $lots, string $lang, string $na
             $tv['mois'] = money($monthly, 2, $lang);
             $tv['an'] = money($monthly * 12, 2, $lang);
             $tv['formule_choix'] = $tp;
+            if ($annexes > 0) {
+                $tv['caves'] = caves_texte($annexes, $lang);
+            }
             $tv['taux_sinistre'] = $p === 'essentiel' ? $T['values']['taux_sinistre_essentiel'] : '';
             $tv['sinistre'] = $p === 'essentiel' ? $T['values']['sinistre_essentiel'] : $T['values']['sinistre_serenite'];
             $tr = ['{residence}' => $res, '{ref}' => $ref, '{date}' => $date, '{formule}' => $tp];
@@ -429,8 +444,9 @@ if ($objet === 'devis') {
         forward_quote_request([
             'nom' => $name, 'email' => $email, 'telephone' => $phone, 'langue' => $lang, 'lots' => $lots,
             'commune' => $commune, 'residence' => $residence, 'formule' => $plan, 'qualite' => $role,
-            'message' => trim(($parkings || $annexes ? 'Garages / parkings : ' . ($parkings ?: '—')
-                . ' ; caves, garages ou parkings de personnes sans logement dans l\'immeuble : ' . ($annexes ?: '0') . "\n\n" : '') . $message),
+            // L'application refuse un message de plus de 3 000 caractères.
+            'message' => mb_substr(trim(($parkings || $annexes ? 'Garages / parkings : ' . ($parkings ?: '—')
+                . ' ; caves, garages ou parkings de personnes sans logement dans l\'immeuble : ' . ($annexes ?: '0') . "\n\n" : '') . $message), 0, 3000),
         ]);
     } catch (Throwable $e) {
         error_log('maisyndic devis: ' . get_class($e));

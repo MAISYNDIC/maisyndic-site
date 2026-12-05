@@ -436,7 +436,11 @@ function ms_quote_pdf(array $D, array $c): string
         }
         $pdf->table([50, 44, 40, 40], $T['compare_cols'], $rows, ['align' => ['L', 'R', 'R', 'R']]);
         if ($annexes > 0) {
-            $pdf->rich(str_replace(['{n}', '{prix}'], [(string) $annexes, $money($annexePrix, 2)], $T['annex_note']), 9);
+            $note = str_replace(['{n}', '{prix}'], [(string) $annexes, $money($annexePrix, 2)], $T['annex_note']);
+            if (in_array('benevole', $ids, true)) {
+                $note .= ' ' . $T['annex_note_benevole'];
+            }
+            $pdf->rich($note, 9);
         }
         $pdf->rich($T['no_setup'] . ' ' . $T['choose'], 9);
         foreach ($ids as $id) {
