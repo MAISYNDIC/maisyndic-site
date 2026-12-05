@@ -266,7 +266,7 @@
       var isQuote = !objet || objet.value === "devis";
       new FormData(form).forEach(function (v, k) {
         if (k === "_honey" || k === "consent") return;
-        if (!isQuote && (k === "lots" || k === "plan" || k === "residence")) return;
+        if (!isQuote && (k === "lots" || k === "plan" || k === "residence" || k === "parkings" || k === "annexes")) return;
         payload[k] = v;
       });
       payload.information_lue = "oui"; // case « J'ai lu la politique de protection des données » (pas un consentement)

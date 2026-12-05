@@ -52,6 +52,8 @@
 <form class="quote-form" data-quote-form novalidate data-endpoint="/contact.php" data-subject="Nouvelle demande de devis mäisyndic (PT)" data-sending="A enviar…" data-ok-title="Obrigado, o seu pedido foi enviado." data-ok-text="Acabámos de lhe enviar um e-mail de confirmação (verifique também a pasta de spam). Voltamos a contactá-lo em 48 horas úteis." data-fallback-title="O seu pedido está pronto." data-fallback-text="Copie este resumo e envie-o para contact@maisyndic.lu. Respondemos em 48 horas úteis." data-fail="O envio não foi concluído. Copie o resumo e envie-o para contact@maisyndic.lu.">
 <div class="field field-full"><label for="q-objet">O seu pedido</label><select id="q-objet" name="objet"><option value="devis">Orçamento de syndic</option><option value="vente">Vender um apartamento</option><option value="location">Arrendar um apartamento</option></select></div>
 <div class="field" data-quote-only><label for="q-lots">Número de frações *</label><input id="q-lots" name="lots" type="number" min="2" max="500" inputmode="numeric" required></div>
+<div class="field" data-quote-only><label for="q-parkings">Garagens e estacionamentos (número)</label><input id="q-parkings" name="parkings" type="number" min="0" max="2000" inputmode="numeric"></div>
+<div class="field field-full" data-quote-only><label for="q-annexes">Dos quais caves, garagens ou estacionamentos de pessoas sem habitação no prédio</label><input id="q-annexes" name="annexes" type="number" min="0" max="2000" inputmode="numeric" aria-describedby="q-annexes-aide"><span class="note" id="q-annexes-aide">5&nbsp;€ sem IVA por mês cada. Gratuitos se o proprietário também tiver uma habitação no prédio. Deixe em branco se não souber.</span></div>
 <div class="field"><label for="q-commune">Município do prédio *</label><input id="q-commune" name="commune" type="text" autocomplete="address-level2" required></div>
 <div class="field field-full" data-quote-only><label for="q-residence">Nome ou morada do prédio</label><input id="q-residence" name="residence" type="text" maxlength="120" placeholder="Ex.: Résidence Les Tilleuls, 12 rue des Prés"></div>
 <div class="field" data-quote-only><label for="q-plan">Plano pretendido</label><select id="q-plan" name="plan"><option value="benevole">Voluntário+</option><option value="essentiel">Essencial</option><option value="serenite">Serenidade</option><option value="inconnu" selected>Ainda não sei</option></select></div>
@@ -126,6 +128,6 @@
 <span><a href="../fr/contact.html" hreflang="fr" lang="fr">Français</a> · <a href="../de/contact.html" hreflang="de" lang="de">Deutsch</a> · <a href="../en/contact.html" hreflang="en" lang="en">English</a> · <a href="../pt/contact.html" hreflang="pt" lang="pt">Português</a></span>
 </div>
 </footer>
-<script src="../assets/site.js?v=20261123a" defer></script>
+<script src="../assets/site.js?v=20261205a" defer></script>
 </body>
 </html>

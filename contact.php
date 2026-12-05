@@ -194,6 +194,13 @@ if (!in_array($objet, ['devis', 'vente', 'location'], true)) {
 $plan = clean_line($in['plan'] ?? '', 20);
 $lots = (int) ($in['lots'] ?? 0);
 $lots = ($lots >= 1 && $lots <= 2000) ? $lots : 0;
+// Garages et parkings de l'immeuble (pour information) et, parmi les caves, garages et parkings, ceux
+// d'une personne sans logement dans l'immeuble : seuls ceux-là sont facturés (supplément publié, par mois).
+$parkings = (int) ($in['parkings'] ?? 0);
+$parkings = ($parkings >= 0 && $parkings <= 2000) ? $parkings : 0;
+$annexes = (int) ($in['annexes'] ?? 0);
+$annexes = ($annexes >= 0 && $annexes <= 2000) ? $annexes : 0;
+const ANNEXE_PRIX = 5.0;
 $phone = clean_line($in['phone'] ?? '', 40);
 $role = sans_lien(clean_line($in['role'] ?? '', 80));
 $message = clean_text($in['message'] ?? '');
@@ -220,7 +227,8 @@ $GLOBALS['via'] = [];
  * choisie, sinon contrat type. Textes : quote-data.json (généré par le site).
  */
 function build_quote_documents(string $plan, int $lots, string $lang, string $name, string $email,
-                               string $phone, string $role, string $commune, string $residence): array
+                               string $phone, string $role, string $commune, string $residence,
+                               int $parkings = 0, int $annexes = 0): array
 {
     global $Q;
     $Q = json_decode((string) @file_get_contents(__DIR__ . '/quote-data.json'), true);
@@ -246,6 +254,7 @@ function build_quote_documents(string $plan, int $lots, string $lang, string $na
         'lang' => $lang, 'ref' => $ref, 'date' => $date, 'valid' => $valid,
         'name' => $name, 'email' => $email, 'phone' => $phone, 'role' => $role,
         'commune' => $commune, 'residence' => $residence, 'lots' => $lots,
+        'parkings' => $parkings, 'annexes' => $annexes, 'annexe_prix' => ANNEXE_PRIX,
         'plan' => $chosen, 'contract' => $chosen !== '' ? 'filled' : 'both', 'benevole_out' => $benevoleOut,
         'money' => fn(float $v, int $d) => money($v, $d, $lang),
     ]);
@@ -265,7 +274,8 @@ function build_quote_documents(string $plan, int $lots, string $lang, string $na
         $pname = $Q['i18n']['fr']['plans'][$p]['name'] ?? $p;
         $vals = [
             'residence' => $res, 'commune' => $commune, 'date_ag' => $blank, 'representant' => $blank,
-            'debut' => $blank, 'fin' => $blank, 'logements' => (string) $lots, 'caves' => $blank,
+            'debut' => $blank, 'fin' => $blank, 'logements' => (string) $lots,
+            'caves' => $annexes > 0 ? (string) $annexes : $blank,
             'mois' => money($monthly, 2, 'fr'), 'an' => money($monthly * 12, 2, 'fr'), 'ref' => $ref,
             'date' => $date, 'ref_line' => 'Devis n° ' . $ref . ' du ' . $date,
             'formule_choix' => $pname,
@@ -311,6 +321,8 @@ $planName = $cfg['langs']['fr']['plans'][$plan] ?? ($plan !== '' ? $plan : '—'
 $rows = [
     'Demande' => $cfg['objets_fr'][$objet] ?? $objet,
     'Nombre de lots' => $lots ?: '—',
+    'Garages / parkings' => ($objet === 'devis' && $parkings) ? $parkings : '—',
+    'Sans logement (5 €)' => ($objet === 'devis' && $annexes) ? $annexes : '—',
     'Commune' => $commune,
     'Résidence' => ($objet === 'devis' && $residence !== '') ? $residence : '—',
     'Formule' => $objet === 'devis' ? $planName : '—',
@@ -333,7 +345,8 @@ $subject = 'Nouvelle demande mäisyndic (' . strtoupper($pageLang) . ') – ' . 
 $attachments = [];
 if ($objet === 'devis' && $lots >= 2) {
     try {
-        $attachments = build_quote_documents($plan, $lots, $lang, $name, $email, $phone, $role, $commune, $residence);
+        $attachments = build_quote_documents($plan, $lots, $lang, $name, $email, $phone, $role, $commune, $residence,
+            $parkings, $annexes);
     } catch (Throwable $e) {
         $attachments = [];
         $GLOBALS['via'][] = 'pdf-failed';
@@ -385,6 +398,9 @@ if ($objet === 'devis' && is_array($grid) && $lots >= 2 && !($plan === 'benevole
         }
     }
     $monthly = max($rate * $lots, (float) $grid['min']);
+    if ($plan !== 'benevole') {
+        $monthly += $annexes * ANNEXE_PRIX;
+    }
     $estimation = strtr($t['estimate'], [
         '{formule}' => $t['plans'][$plan] ?? $plan,
         '{total}' => money($monthly * 12, 0, $lang),
@@ -412,7 +428,9 @@ if ($objet === 'devis') {
         require_once __DIR__ . '/lib/devis.php';
         forward_quote_request([
             'nom' => $name, 'email' => $email, 'telephone' => $phone, 'langue' => $lang, 'lots' => $lots,
-            'commune' => $commune, 'residence' => $residence, 'formule' => $plan, 'qualite' => $role, 'message' => $message,
+            'commune' => $commune, 'residence' => $residence, 'formule' => $plan, 'qualite' => $role,
+            'message' => trim(($parkings || $annexes ? 'Garages / parkings : ' . ($parkings ?: '—')
+                . ' ; caves, garages ou parkings de personnes sans logement dans l\'immeuble : ' . ($annexes ?: '0') . "\n\n" : '') . $message),
         ]);
     } catch (Throwable $e) {
         error_log('maisyndic devis: ' . get_class($e));

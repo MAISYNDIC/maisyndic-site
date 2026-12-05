@@ -52,6 +52,8 @@
 <form class="quote-form" data-quote-form novalidate data-endpoint="/contact.php" data-subject="Nouvelle demande de devis mäisyndic (DE)" data-sending="Wird gesendet …" data-ok-title="Danke, Ihre Anfrage wurde gesendet." data-ok-text="Sie erhalten gleich eine Bestätigung per E-Mail (bitte prüfen Sie auch den Spam-Ordner). Wir melden uns innerhalb von 48 Arbeitsstunden." data-fallback-title="Ihre Anfrage ist bereit." data-fallback-text="Kopieren Sie diese Zusammenfassung und senden Sie sie an contact@maisyndic.lu. Wir antworten innerhalb von 48 Arbeitsstunden." data-fail="Das Senden hat nicht geklappt. Kopieren Sie die Zusammenfassung und senden Sie sie an contact@maisyndic.lu.">
 <div class="field field-full"><label for="q-objet">Ihr Anliegen</label><select id="q-objet" name="objet"><option value="devis">Syndic-Angebot</option><option value="vente">Eine Wohnung verkaufen</option><option value="location">Eine Wohnung vermieten</option></select></div>
 <div class="field" data-quote-only><label for="q-lots">Anzahl der Einheiten *</label><input id="q-lots" name="lots" type="number" min="2" max="500" inputmode="numeric" required></div>
+<div class="field" data-quote-only><label for="q-parkings">Garagen und Stellplätze (Anzahl)</label><input id="q-parkings" name="parkings" type="number" min="0" max="2000" inputmode="numeric"></div>
+<div class="field field-full" data-quote-only><label for="q-annexes">Davon Keller, Garagen oder Stellplätze von Eigentümern ohne Wohnung im Gebäude</label><input id="q-annexes" name="annexes" type="number" min="0" max="2000" inputmode="numeric" aria-describedby="q-annexes-aide"><span class="note" id="q-annexes-aide">Je 5&nbsp;€ netto pro Monat. Kostenlos, wenn der Eigentümer auch eine Wohnung im Gebäude hat. Leer lassen, wenn Sie es nicht wissen.</span></div>
 <div class="field"><label for="q-commune">Gemeinde des Gebäudes *</label><input id="q-commune" name="commune" type="text" autocomplete="address-level2" required></div>
 <div class="field field-full" data-quote-only><label for="q-residence">Name oder Adresse des Gebäudes</label><input id="q-residence" name="residence" type="text" maxlength="120" placeholder="z. B. Résidence Les Tilleuls, 12 rue des Prés"></div>
 <div class="field" data-quote-only><label for="q-plan">Gewünschtes Paket</label><select id="q-plan" name="plan"><option value="benevole">Ehrenamt+</option><option value="essentiel">Essenziell</option><option value="serenite">Sorglos</option><option value="inconnu" selected>Weiß ich noch nicht</option></select></div>
@@ -126,6 +128,6 @@
 <span><a href="../fr/contact.html" hreflang="fr" lang="fr">Français</a> · <a href="../de/contact.html" hreflang="de" lang="de">Deutsch</a> · <a href="../en/contact.html" hreflang="en" lang="en">English</a> · <a href="../pt/contact.html" hreflang="pt" lang="pt">Português</a></span>
 </div>
 </footer>
-<script src="../assets/site.js?v=20261123a" defer></script>
+<script src="../assets/site.js?v=20261205a" defer></script>
 </body>
 </html>

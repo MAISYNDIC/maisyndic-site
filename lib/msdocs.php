@@ -363,6 +363,12 @@ function ms_quote_pdf(array $D, array $c): string
     }
     $client[] = $T['building'] . ' : ' . ($c['residence'] !== '' ? $c['residence'] . ', ' : '') . $c['commune'];
     $client[] = str_replace('{n}', (string) $lots, $T['homes']);
+    $parkings = (int) ($c['parkings'] ?? 0);
+    $annexes = (int) ($c['annexes'] ?? 0);
+    $annexePrix = (float) ($c['annexe_prix'] ?? 5.0);
+    if ($parkings > 0) {
+        $client[] = str_replace('{n}', (string) $parkings, $T['parkings']);
+    }
     $pdf->twoBoxes($T['issuer'], [
         'BUSINESS EVOLUTION SARL – mäisyndic',
         $D['contact']['address'],
@@ -392,6 +398,12 @@ function ms_quote_pdf(array $D, array $c): string
         if ($base < $monthly) {
             $rows[] = [str_replace('{min}', $money((float) $grid['min'], 0), $T['min_line']), '', '', $money($monthly - $base, 2)];
         }
+        // Caves, garages ou parkings d'une personne sans logement dans l'immeuble (formules de syndic).
+        if ($isSyndic && $annexes > 0) {
+            $rows[] = [$T['annex_line'], (string) $annexes, $money($annexePrix, 2) . "\n" . $T['annex_unit'],
+                $money($annexes * $annexePrix, 2)];
+            $monthly += $annexes * $annexePrix;
+        }
         $pdf->table([88, 26, 32, 28], [$T['col_desc'], $T['col_qty'], $T['col_unit'], $T['col_total']], $rows,
             ['align' => ['L', 'C', 'R', 'R']]);
         // Récapitulatif mensuel et annuel.
@@ -417,9 +429,15 @@ function ms_quote_pdf(array $D, array $c): string
             $grid = $D['prices'][$id];
             [$rate] = ms_rate($grid, $lots);
             $m = max($rate * $lots, (float) $grid['min']);
+            if ($id !== 'benevole') {
+                $m += $annexes * $annexePrix;
+            }
             $rows[] = [$T['plans'][$id]['name'], $money($rate, 2), $money($m, 2), $money($m * 12, 2)];
         }
         $pdf->table([50, 44, 40, 40], $T['compare_cols'], $rows, ['align' => ['L', 'R', 'R', 'R']]);
+        if ($annexes > 0) {
+            $pdf->rich(str_replace(['{n}', '{prix}'], [(string) $annexes, $money($annexePrix, 2)], $T['annex_note']), 9);
+        }
         $pdf->rich($T['no_setup'] . ' ' . $T['choose'], 9);
         foreach ($ids as $id) {
             $pdf->h2(str_replace('{plan}', $T['plans'][$id]['name'], $T['included']), 3);
