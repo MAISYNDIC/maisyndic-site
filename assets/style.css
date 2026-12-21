@@ -777,3 +777,6 @@ h3 { letter-spacing: -0.015em; }
 .guide-cards .card:hover h3 a, .guide-cards .card h3 a:focus-visible { color: var(--accent); }
 @media (max-width: 900px) { .guide-cards .card { flex-basis: calc(50% - 10px); } }
 @media (max-width: 640px) { .guide-cards .card { flex-basis: 100%; } }
+
+/* Signature des guides */
+.page-head .byline { margin-top: 1rem; }
