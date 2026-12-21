@@ -25,6 +25,7 @@
 
 - [Accueil](https://maisyndic.lu/fr/): présentation et calculateur de prix
 - [Offres et tarifs](https://maisyndic.lu/fr/tarifs.html): détail des trois formules et calculateur
+- [Qui sommes-nous](https://maisyndic.lu/fr/qui-sommes-nous.html): BUSINESS EVOLUTION SARL, créée en 2021, transaction puis administration de biens et syndic, aussi active en France avec Concilium Habitat
 - [Changer de syndic](https://maisyndic.lu/fr/changer-de-syndic.html): étapes et calendrier d'un changement de syndic
 - [Syndic bénévole](https://maisyndic.lu/fr/syndic-benevole.html): formule Bénévole+ pour les petits immeubles
 - [Fonds de travaux](https://maisyndic.lu/fr/fonds-de-travaux.html): cotisation obligatoire depuis le 1er août 2023
