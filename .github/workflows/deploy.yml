@@ -88,3 +88,28 @@ jobs:
               open --env-password -u maisynh sftp://ssh.cluster129.hosting.ovh.net; \
               rm -f data/devis.php" || true
           fi
+
+      # Bing (et les autres moteurs qui suivent IndexNow, pas Google) est prévenu des pages modifiées. La clé n'est pas un secret : c'est le
+      # nom du fichier 84de5a784a45103d383121bec6f77d0e.txt, public par principe, qui prouve que le site est à nous.
+      # Un échec ici ne bloque jamais la mise en ligne.
+      - name: Prévenir Bing des pages modifiées (IndexNow)
+        continue-on-error: true
+        env:
+          CLE: 84de5a784a45103d383121bec6f77d0e
+          AVANT: ${{ github.event.before }}
+        run: |
+          # Pages modifiées depuis la mise en ligne précédente ; lancement à la main : tout le plan du site.
+          if [ -n "$AVANT" ] && git fetch -q --depth=1 origin "$AVANT"; then
+            git diff --name-only --diff-filter=ACMR "$AVANT" HEAD -- '*.html' > ../modifiees.txt
+          else
+            grep -o '<loc>[^<]*' sitemap.xml | sed 's#<loc>https://maisyndic.lu/##' > ../modifiees.txt
+          fi
+          # Seulement les adresses du plan du site (ni 404, ni pages de campagne).
+          grep -o '<loc>[^<]*' sitemap.xml | sed 's#<loc>##' | sort > ../plan.txt
+          sed -e 's#index\.html$##' -e 's#^#https://maisyndic.lu/#' ../modifiees.txt | sort -u | comm -12 - ../plan.txt > ../adresses.txt
+          if [ ! -s ../adresses.txt ]; then echo "Aucune page à signaler."; exit 0; fi
+          jq -Rn --arg cle "$CLE" '{host: "maisyndic.lu", key: $cle, keyLocation: ("https://maisyndic.lu/" + $cle + ".txt"), urlList: [inputs]}' \
+            < ../adresses.txt > ../indexnow.json
+          echo "$(wc -l < ../adresses.txt) page(s) signalée(s)."
+          curl -sS --max-time 30 -o /dev/null -w 'Réponse : %{http_code}\n' --fail \
+            -H 'Content-Type: application/json; charset=utf-8' --data @../indexnow.json https://api.indexnow.org/indexnow
