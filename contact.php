@@ -435,7 +435,9 @@ if ($attachments && !empty($Q['i18n'][$lang]['pj_from'])) {
     $pjTo = ($GLOBALS['contract_count'] ?? 1) > 1 ? $Q['i18n'][$lang]['pj_to_both'] : $Q['i18n'][$lang]['pj_to'];
     $reply = str_replace($Q['i18n'][$lang]['pj_from'], $pjTo, $reply);
 }
-send_mail($email, $replySubject, $reply, TO_ADDRESS, $attachments);
+require_once __DIR__ . '/lib/signature.php';
+$signature = signature_lignes($lang, $objet !== 'devis');
+send_mail($email, $replySubject, message_texte($reply, $signature), TO_ADDRESS, $attachments, message_html($reply, $signature, $lang), SIGNATURE_LOGO);
 
 // --- 3. Copie de la demande de devis à l'application (suivi par l'équipe et deux rappels au demandeur) ---
 if ($objet === 'devis') {

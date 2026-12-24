@@ -84,11 +84,30 @@ function smtp_send(array $c, string $to, string $data): bool
     return $ok;
 }
 
+/**
+ * Corps à deux versions : texte simple, et mise en page avec son logo. Renvoie [type, corps].
+ */
+function html_part(string $text, string $html, string $logo): array
+{
+    $alt = 'ms-a-' . bin2hex(random_bytes(10));
+    $rel = 'ms-r-' . bin2hex(random_bytes(10));
+    $b64 = static fn (string $s): string => chunk_split(base64_encode($s), 76, "\r\n");
+    $image = $logo !== '' ? (string) @file_get_contents($logo) : '';
+    $page = "Content-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . $b64($html);
+    if ($image !== '') {
+        $page = "Content-Type: multipart/related; type=\"text/html\"; boundary=\"{$rel}\"\r\n\r\n--{$rel}\r\n" . $page
+            . "--{$rel}\r\nContent-Type: image/png; name=\"logo.png\"\r\nContent-Transfer-Encoding: base64\r\n"
+            . "Content-ID: <logo@maisyndic.lu>\r\nContent-Disposition: inline; filename=\"logo.png\"\r\n\r\n" . $b64($image) . "--{$rel}--\r\n";
+    }
+    return ['multipart/alternative; boundary="' . $alt . '"', "--{$alt}\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n"
+        . $text . "\r\n--{$alt}\r\n" . $page . "--{$alt}--\r\n"];
+}
 
 /**
  * $attachments : liste de ['name' => 'fichier.pdf', 'data' => contenu binaire].
+ * $html : même message mis en page (facultatif), avec le logo PNG $logo appelé par « cid:logo@maisyndic.lu ».
  */
-function send_mail(string $to, string $subject, string $body, string $replyTo, array $attachments = []): bool
+function send_mail(string $to, string $subject, string $body, string $replyTo, array $attachments = [], string $html = '', string $logo = ''): bool
 {
     $headers = [
         'Date: ' . date('r'),
@@ -97,11 +116,15 @@ function send_mail(string $to, string $subject, string $body, string $replyTo, a
         'Reply-To: ' . $replyTo,
         'MIME-Version: 1.0',
     ];
+    $type = 'text/plain; charset=UTF-8';
+    if ($html !== '') {
+        [$type, $body] = html_part($body, $html, $logo);
+    }
     if ($attachments) {
         $b = 'ms-' . bin2hex(random_bytes(10));
         $headers[] = 'Content-Type: multipart/mixed; boundary="' . $b . '"';
         $mime = "This is a multi-part message in MIME format.\r\n\r\n--{$b}\r\n"
-            . "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n" . $body . "\r\n";
+            . "Content-Type: {$type}\r\nContent-Transfer-Encoding: 8bit\r\n\r\n" . $body . "\r\n";
         foreach ($attachments as $a) {
             $fname = preg_replace('/[^A-Za-z0-9._-]/', '-', $a['name']);
             $mime .= "--{$b}\r\nContent-Type: application/pdf; name=\"{$fname}\"\r\n"
@@ -110,7 +133,7 @@ function send_mail(string $to, string $subject, string $body, string $replyTo, a
         }
         $body = $mime . "--{$b}--\r\n";
     } else {
-        $headers[] = 'Content-Type: text/plain; charset=UTF-8';
+        $headers[] = 'Content-Type: ' . $type;
         $headers[] = 'Content-Transfer-Encoding: 8bit';
     }
     $c = smtp_config();
