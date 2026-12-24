@@ -12,18 +12,22 @@ const SIGNATURE_TELEPHONE = '+352 661 436 878';
 const SIGNATURE_WHATSAPP = 'https://wa.me/352661436878';
 const SIGNATURE_LOGO = __DIR__ . '/logo-signature.png';
 
-/** Lignes de la signature : la même pour toutes les demandes. */
-function signature_lignes(string $lang): array
+/** Lignes de la signature. $immobilier : vente et location, qui relèvent aussi de l'autorisation d'agent immobilier. */
+function signature_lignes(string $lang, bool $immobilier = false): array
 {
     $t = [
         'fr' => ["L'équipe mäisyndic", 'Syndic de copropriété au Luxembourg', 'Du lundi au vendredi, 9 h – 12 h et 14 h – 18 h', 'Siège : ', 'TVA',
-            "Autorisation d'établissement n° 10124351/3 (administrateur de biens – syndic de copropriété)"],
+            "Autorisation d'établissement n° 10124351/3 (administrateur de biens – syndic de copropriété)",
+            "Autorisations d'établissement n° 10124351/2 (agent immobilier) et 10124351/3 (administrateur de biens – syndic de copropriété)"],
         'de' => ['Ihr mäisyndic-Team', 'Syndic für Miteigentümergemeinschaften in Luxemburg', 'Montag bis Freitag, 9–12 Uhr und 14–18 Uhr', 'Sitz: ', 'MwSt.-Nr.',
-            'Niederlassungsgenehmigung Nr. 10124351/3 (Immobilienverwalter – Syndic de copropriété)'],
+            'Niederlassungsgenehmigung Nr. 10124351/3 (Immobilienverwalter – Syndic de copropriété)',
+            'Niederlassungsgenehmigungen Nr. 10124351/2 (Immobilienmakler) und 10124351/3 (Immobilienverwalter – Syndic de copropriété)'],
         'en' => ['The mäisyndic team', 'Co-ownership syndic in Luxembourg', 'Monday to Friday, 9 am – 12 pm and 2 pm – 6 pm', 'Registered office: ', 'VAT',
-            'Business permit no. 10124351/3 (property manager – syndic de copropriété)'],
+            'Business permit no. 10124351/3 (property manager – syndic de copropriété)',
+            'Business permits no. 10124351/2 (estate agent) and 10124351/3 (property manager – syndic de copropriété)'],
         'pt' => ['A equipa mäisyndic', 'Syndic de condomínio no Luxemburgo', 'Segunda a sexta, 9h–12h e 14h–18h', 'Sede: ', 'IVA',
-            'Autorização de estabelecimento n.º 10124351/3 (administrador de bens – syndic de copropriété)'],
+            'Autorização de estabelecimento n.º 10124351/3 (administrador de bens – syndic de copropriété)',
+            'Autorizações de estabelecimento n.º 10124351/2 (agente imobiliário) e 10124351/3 (administrador de bens – syndic de copropriété)'],
     ];
     $l = $t[$lang] ?? $t['fr'];
     return [
@@ -31,7 +35,7 @@ function signature_lignes(string $lang): array
         'metier' => $l[1],
         'horaires' => $l[2],
         'societe' => 'BUSINESS EVOLUTION SARL · ' . $l[3] . SIGNATURE_ADRESSE . ' · RCS Luxembourg B251188 · ' . $l[4] . ' LU32737432',
-        'autorisation' => $l[5],
+        'autorisation' => $l[$immobilier ? 6 : 5],
         'deux_points' => isset($t[$lang]) && $lang !== 'fr' ? ': ' : ' : ',
     ];
 }

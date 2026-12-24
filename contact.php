@@ -436,7 +436,7 @@ if ($attachments && !empty($Q['i18n'][$lang]['pj_from'])) {
     $reply = str_replace($Q['i18n'][$lang]['pj_from'], $pjTo, $reply);
 }
 require_once __DIR__ . '/lib/signature.php';
-$signature = signature_lignes($lang);
+$signature = signature_lignes($lang, $objet !== 'devis');
 send_mail($email, $replySubject, message_texte($reply, $signature), TO_ADDRESS, $attachments, message_html($reply, $signature, $lang), SIGNATURE_LOGO);
 
 // --- 3. Copie de la demande de devis à l'application (suivi par l'équipe et deux rappels au demandeur) ---
